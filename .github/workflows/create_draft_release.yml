@@ -1,54 +1,27 @@
-# Copyright (c) 2022 - 2022 TomTom N.V.
-#
-# Licensed under the Apache License, Version 2.0 (the "License");
-# you may not use this file except in compliance with the License.
-# You may obtain a copy of the License at
-#
-#     http://www.apache.org/licenses/LICENSE-2.0
-#
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
-
 ---
 name: Create Draft Release
-
-concurrency: changelog
-
+concurrency: draft-release
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
-
 permissions:
-  contents: write
-
+  contents: read
 jobs:
   release:
+    name: Draft the merged, unpublished version
     runs-on: ubuntu-latest
-
+    permissions:
+      contents: write # Create or update the draft release.
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-
-      - name: Setup Python 3.14
-        uses: actions/setup-python@v7.1.0
-        with: { python-version: "3.14" }
-
-      - name: Set up uv
-        uses: astral-sh/setup-uv@v10.4.2
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
-          enable-cache: true
-
-      - name: Sync dependencies
-        run: uv sync --frozen --group dev
-
-      - name: Creating Draft release
+          enable-cache: false
+      - name: Create draft release
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: uv run kaclm github-release --repository ${{ github.repository }}
+        run: uvx --from keepachangelog-manager-fork==6.13.0 kaclm github-release --repository "$GITHUB_REPOSITORY" --pending-only

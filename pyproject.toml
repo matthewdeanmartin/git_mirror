@@ -250,6 +250,7 @@ schema_version = "current"
 [[tool.changelogmanager.components]]
 name = "default"
 changelog = "CHANGELOG.md"
+version_files = ["pyproject.toml", "git_mirror/__about__.py"]
 
 [tool.coverage.report]
 # Regexes for lines to exclude from consideration
