@@ -14,13 +14,16 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   zizmor:
     name: Zizmor latest via PyPI
     runs-on: ubuntu-latest
     permissions:
-      security-events: write
+      security-events: write # Upload findings to GitHub code scanning.
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
@@ -43,3 +46,9 @@ jobs:
           # Optional category for the results
           # Used to differentiate multiple results for one commit
           category: zizmor
+
+      # SARIF output never fails the job, so audit again for the exit code.
+      - name: Fail on findings
+        run: uvx zizmor==1.33.1 .
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

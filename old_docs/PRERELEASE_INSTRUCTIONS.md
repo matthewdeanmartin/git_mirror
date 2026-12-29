@@ -33,7 +33,7 @@ make lint-actions
 That runs:
 
 ```bash
-uv run zizmor . --config .zizmor.yml --min-severity informational --persona pedantic
+uv run zizmor . --min-severity informational --persona pedantic
 uv run check-jsonschema --schemafile https://json.schemastore.org/github-workflow.json .github/workflows/*.yml
 ```
 

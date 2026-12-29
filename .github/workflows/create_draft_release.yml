@@ -1,6 +1,8 @@
 ---
 name: Create Draft Release
-concurrency: draft-release
+concurrency:
+  group: draft-release
+  cancel-in-progress: false
 on:
   push:
     branches: [main]

@@ -131,7 +131,7 @@ pip-audit:
 
 .PHONY: lint-actions
 lint-actions:
-	@$(UV_RUN) zizmor . --config .zizmor.yml --min-severity informational --persona pedantic
+	@$(UV_RUN) zizmor . --min-severity informational --persona pedantic
 	@$(UV_RUN) check-jsonschema --schemafile https://json.schemastore.org/github-workflow.json .github/workflows/*.yml
 
 .PHONY: fix-actions
