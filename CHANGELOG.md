@@ -4,30 +4,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
-### Added
-- Added Read the Docs and MkDocs documentation.
-- Added changelog-driven draft release and PyPI publishing workflows.
-- TUI interface
-- Python 3.15 support.
-
-### Changed
-- Replace direct HTTPX clients with HTTPX2; current releases use the OS trust store.
-- Rewrote the README to describe the current GitHub-focused scope honestly.
-- Tkinter gui now supports all (remaining) features
-- Requires Python 3.11 or newer; Python 3.9-3.10 are no longer supported.
-
-## [2.0.0] - 2026-06-07
+## [2.0.0] - 2026-12-31
 ### Added
 - Added GitHub Enterprise support through the self-hosted GitHub configuration path.
 - Added OS keychain credential storage with environment variable and legacy `.env` fallback.
 - Added the combined `status` dashboard for local repository state and optional GitHub Actions status.
 - Added per-repository tags and ignore flags for selecting subsets of repositories.
 - Added the desktop GUI entry point.
+- Added Read the Docs and MkDocs documentation.
+- Added changelog-driven draft release and PyPI publishing workflows.
+- TUI interface
+- Python 3.15 support.
 
 ### Changed
 - Re-focused the CLI on safe GitHub repository maintenance across many local checkouts.
 - Reworked setup around `git_mirror init` and `git_mirror doctor`.
+- Replace direct HTTPX clients with HTTPX2; current releases use the OS trust store.
+- Rewrote the README to describe the current GitHub-focused scope honestly.
+- Tkinter gui now supports all (remaining) features
+- Requires Python 3.11 or newer; Python 3.9-3.10 are no longer supported.
 
 ### Removed
 - Removed GitLab support.
