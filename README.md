@@ -6,6 +6,8 @@ Batch Git maintenance across a folder of local GitHub repositories.
 
 Despite the name, it is not a remote-to-remote mirroring service. It does not keep GitHub, GitLab, or another server in sync. Version 2.x supports public GitHub and self-hosted GitHub Enterprise only; GitLab support was removed from the active command surface.
 
+![Fleet dashboard showing six sample repositories, including a dirty branch and a checkout two commits ahead.](https://raw.githubusercontent.com/matthewdeanmartin/git_mirror/main/landing/static/screenshots/fleet-dashboard.png)
+
 ## Install
 
 ```bash
@@ -130,4 +132,4 @@ git_mirror status --host github --include-ignored
 Full documentation is published at [git-mirror.readthedocs.io](https://git-mirror.readthedocs.io/).
 The [project homepage](https://matthewdeanmartin.github.io/git_mirror/) introduces the workflow.
 
-The Read the Docs build is configured by the root `.readthedocs.yaml` file and the MkDocs site in `docs/`. The changelog is in [CHANGELOG.md](CHANGELOG.md).
+The Read the Docs build is configured by the root `.readthedocs.yaml` file and the MkDocs site in `docs/`. The changelog is in [CHANGELOG.md](https://github.com/matthewdeanmartin/git_mirror/blob/main/CHANGELOG.md).
