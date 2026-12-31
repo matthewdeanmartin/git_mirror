@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tag": "v2.0.0",
+  "version": "2.0.0",
+  "base_sha": "bbdb6fa93f04a7fb158c22452cb61765cfbfd97c",
+  "component": "default",
+  "repository": "matthewdeanmartin/git_mirror",
+  "release_id": null,
+  "tag_sha": "",
+  "changelog": "CHANGELOG.md",
+  "version_files": []
+}
